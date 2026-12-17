@@ -14,7 +14,7 @@ import Shopping from './Shopping';
 import ErrorHandle from './ErrorHandle';
 import Product from './Product';
 import Home from './Home'
-import { Routes,Route,Link } from 'react-router-dom';
+import { Routes,Route,Link, Router } from 'react-router-dom';
 import Admission from './Admission';
 import { useState, useEffect } from 'react';
 import Layout from './Layout';
@@ -43,7 +43,13 @@ import EmployeeSkills from './EmployeeSkills';
  import UserList from "./UserList";
  import Rating from '@mui/material/Rating';
  import StudentList from './StudentList'
-
+import Ordertracking from './Order';
+import Mongodb from './Ecom';
+import Reg from './Reg';
+import Log from './Log';
+import Ecom from './Ecom';
+import Order from './Order'
+import Track from './Track'
 
 // function App() {
 // const [data, setData] = useState([]);
@@ -97,21 +103,31 @@ import EmployeeSkills from './EmployeeSkills';
 
      
   function App() {
-  const [data, setData] = useState([]);
-useEffect(() => {
-    axios.get('https://jsonplaceholder.typicode.com/users')
-        .then((res) => {
-            setData(res.data);
-        })
-}, []);
+//   const [data, setData] = useState([]);
+// useEffect(() => {
+//     axios.get('https://jsonplaceholder.typicode.com/users')
+//         .then((res) => {
+//             setData(res.data);
+//         })
+// }, []);
 
 
   
 
   return (
     <div>
-        <StudentList student={data}/>
-      
+        {/* <StudentList student={data}/> */}
+
+        <Link to='/'>Ecom</Link>
+        <Link to='/order'>Order</Link>
+        <Link to='/track'>Track</Link>
+
+        {/* <Reg/> */}
+        <Routes>
+          <Route path='/' element={<Ecom/>}/>
+          <Route path='/order' element={<Order/>}/>
+          <Route path='/track' element={<Track/>}/>
+        </Routes>
     </div>
   );
 }
